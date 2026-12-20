@@ -13,6 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.lab3loops.ui.theme.Lab3loopsTheme
 
+// --- Лабораторная «Разветвляющиеся вычислительные процессы», Вариант 5 ---
+// when  ch - то же что и switch case
+fun checkSymbol(ch: Char): String = when {
+    ch !in 'a'..'z' -> "Это не латинская строчная буква"
+    ch in "aeiou" -> "Это гласные буквы"
+    else -> "Возможно, это согласные буквы"
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
