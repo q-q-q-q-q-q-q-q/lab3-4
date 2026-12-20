@@ -69,3 +69,40 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Composable
+fun LoopsScreen(modifier: Modifier = Modifier) {
+    var input by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf("Введите n и нажмите «Вычислить»") }
+
+    Column(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        OutlinedTextField(
+            value = input,
+            onValueChange = { input = it },
+            label = { Text("Натуральное число n") },
+            singleLine = true
+        )
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = {
+            val n = input.toIntOrNull()
+            result = when {
+                n == null -> "Ошибка: введите целое число"
+                n < 1 -> "Ошибка: n должно быть натуральным"
+                else -> "for: ${sumFor(n)}\nwhile: ${sumWhile(n)}\ndo-while: ${sumDoWhile(n)}"
+            }
+        }) {
+            Text("Вычислить")
+        }
+        Spacer(Modifier.height(24.dp))
+        Text(result, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    Lab3loopsTheme { LoopsScreen() }
+}
