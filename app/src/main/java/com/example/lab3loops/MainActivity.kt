@@ -28,6 +28,20 @@ fun sumFor(n: Int): Double {
     return sum
 }
 
+// 2) Цикл while — условие проверяется перед каждой итерацией
+fun sumWhile(n: Int): Double {
+    var sum = 0.0
+    var fact = 1L
+    var i = 1
+    while (i <= n) {
+        fact *= i
+        sum += 1.0 / fact
+        i++
+    }
+    return sum
+}
+
+
 
 
 class MainActivity : ComponentActivity() {
@@ -43,3 +57,4 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
