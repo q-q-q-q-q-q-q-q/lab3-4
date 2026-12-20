@@ -41,7 +41,18 @@ fun sumWhile(n: Int): Double {
     return sum
 }
 
-
+// 3) do-while — тело выполняется минимум один раз
+fun sumDoWhile(n: Int): Double {
+    var sum = 0.0
+    var fact = 1L
+    var k = 1
+    do {
+        fact *= k
+        sum += 1.0 / fact
+        k++
+    } while (k <= n)
+    return sum
+}
 
 
 class MainActivity : ComponentActivity() {
